@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Invitación XV Años - Evolet Xiurabe</title>
+    <title>Invitación XV Años - Dulce María</title>
     
     <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Great+Vibes&family=Montserrat:wght@300;600&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
@@ -116,7 +116,7 @@
             margin-top: 0; 
             padding: 60px 20px 40px 20px;
             /* Un gradiente mucho más transparente para no ocultar la foto */
-            background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.4)), url('imagenes/0.png'); 
+            background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.4)), url('imagen/0.png'); 
             background-size: cover;
             background-position: center;
             border-bottom: 2px dashed rgba(212,175,55,0.4);
@@ -200,7 +200,7 @@
 <body>
 
     <audio id="musica" loop>
-        <source src="imagenes/audio.m4a" type="audio/mpeg">
+        <source src="imagen/audio.m4a" type="audio/mpeg">
     </audio>
 
     <button id="btnMusica" class="audio-control">🔊</button>
@@ -209,8 +209,8 @@
 
     <div id="envelope-scene">
         <div class="envelope" onclick="abrirInvitacion()">
-            <img src="imagenes/sobre1.png" alt="Solapa" class="lid-top">
-            <img src="imagenes/sobre.png" alt="Cuerpo" class="envelope-body">
+            <img src="imagen/sobre1.png" alt="Solapa" class="lid-top">
+            <img src="imagen/sobre.png" alt="Cuerpo" class="envelope-body">
          
         </div>
         <p class="instruccion-sobre">TOCA EL SOBRE PARA ABRIR</p>
@@ -221,7 +221,7 @@
             <p style="font-size: 1rem; letter-spacing: 5px; color: var(--dorado-brillo); text-transform: uppercase;">Bienvenidos a</p>
             <h1>Mis XV Años</h1>
             <p style="font-size: 1.5rem; font-family: 'Cinzel Decorative', serif; color: var(--dorado-brillo); margin-top: -10px;">Dulce María</p>
-            <img src="imagenes/1.png" alt="Foto principal" style="width: 100%; max-width: 300px; border-radius: 50%; border: 5px solid var(--dorado-real); margin-top: 25px; box-shadow: 0 10px 25px rgba(0,0,0,0.7);">
+            <img src="imagen/1.png" alt="Foto principal" style="width: 100%; max-width: 300px; border-radius: 50%; border: 5px solid var(--dorado-real); margin-top: 25px; box-shadow: 0 10px 25px rgba(0,0,0,0.7);">
         </header>
 
         <section class="content-card reveal">
@@ -262,13 +262,13 @@
         </section>
 
         <section class="content-card reveal">
-            <h2>Sesión en Jardín Japonés</h2>
+            <h2>Galeria</h2>
             <div class="gallery-container">
-                <img src="imagenes/2.png" class="gallery-thumbnail" onclick="openModal(0)">
-                <img src="imagenes/3.png" class="gallery-thumbnail" onclick="openModal(1)">
-                <img src="imagenes/4.png" class="gallery-thumbnail" onclick="openModal(2)">
-                <img src="imagenes/5.png" class="gallery-thumbnail" onclick="openModal(3)">
-                <img src="imagenes/6.png" class="gallery-thumbnail" onclick="openModal(4)">
+                <img src="imagen/2.png" class="gallery-thumbnail" onclick="openModal(0)">
+                <img src="imagen/3.png" class="gallery-thumbnail" onclick="openModal(1)">
+                <img src="imagen/4.png" class="gallery-thumbnail" onclick="openModal(2)">
+                <img src="imagen/5.png" class="gallery-thumbnail" onclick="openModal(3)">
+                <img src="imagen/6.png" class="gallery-thumbnail" onclick="openModal(4)">
             </div>
         </section>
 
@@ -276,9 +276,9 @@
             <h2>Detalles Importantes</h2>
             <div style="line-height: 1.8; margin-top: 10px; font-size: 1.1rem; text-align: center; padding: 0 10px;">
                 
-               <img src="imagenes/vestimenta.png" style="max-width: 100%; height: auto; display: block; margin: 15px auto; border-radius: 10px;">
+               <img src="imagen/vestimenta.png" style="max-width: 100%; height: auto; display: block; margin: 15px auto; border-radius: 10px;">
                <p>Les agradeceré mucho que confirmen su asistencia dando click en el botón de abajo.</p>
-
+</div>
             <hr style="border: none; border-top: 1px dashed rgba(212, 175, 55, 0.2); margin: 25px 0;">
             <a href="https://wa.link/8comw9" target="_blank" class="btn" style="background:linear-gradient(45deg, #128C7E, #25D366); color: white; display:block; margin: 10px auto; width: fit-content;">✅ CONFIRMAR ASISTENCIA</a>
         </section>
@@ -364,8 +364,8 @@
 }
         // 4. GALERÍA - Actualizamos el array para que coincida con tus imágenes
         let imagenes = [
-            "imagenes/2.png", "imagenes/3.png", "imagenes/4.png", 
-            "imagenes/5.png", "imagenes/6.png"
+            "imagen/2.png", "imagen/3.png", "imagen/4.png", 
+            "imagen/5.png", "imagen/6.png"
 
             ];
         let idActual = 0;
