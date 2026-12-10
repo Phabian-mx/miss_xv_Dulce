@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Invitación XV Años - Montserrat Delgado</title>
+    <title>Invitación XV Años - Evolet Xiurabe</title>
     
     <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Great+Vibes&family=Montserrat:wght@300;600&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
@@ -13,24 +13,15 @@
            VARIABLES GLOBALES
            ========================================= */
         :root {
-            --menta-vibrante: #a3d2ca; 
-            --menta-suave: #c7e8e2;
-            --menta-principal: #84bbaebb; 
-            --menta-claro: #e8f4f2; 
-            --rose-gold: #b38b67; 
-            --rose-gold-brillo: #d4a373;
-            --dorado-real: #d4af37; 
-            --dorado-brillo: #ffd700; 
-            --texto-oscuro: #1e332f;
-            --texto-luxury: #4a4a4a; 
-            --tarjeta-blanca: rgba(255, 255, 255, 0.95);
-            --accent-white: #ffffff;
+            --dorado-real: #d4af37;
+            --dorado-brillo: #f9e29c;
+            --rojo-oscuro: #4a0000; 
+            --fondo-rojo: #5c0000; 
         }
 
         body {
             margin: 0; padding: 0;
-            background: linear-gradient(180deg, var(--menta-suave) 0%, var(--menta-vibrante) 100%);
-            background-attachment: fixed;
+            background-color: var(--fondo-rojo);
             font-family: 'Montserrat', sans-serif;
             color: white;
             overflow-x: hidden;
@@ -46,47 +37,58 @@
             display: flex; flex-direction: column; justify-content: center; align-items: center;
             height: 100vh; width: 100vw;
             position: fixed; top: 0; left: 0;
-            background-color: var(--menta-vibrante);
+            background-color: var(--fondo-rojo);
             z-index: 10000;
             transition: opacity 1s ease, transform 1s ease;
         }
 
         .envelope {
             position: relative;
-            width: 380px; 
-            height: 208px; 
-            cursor: pointer;
-            perspective: 1500px;
-            transform-style: preserve-3d;
-            margin-bottom: 20px;
+    position: relative;
+    width: 380px; 
+    height: 208px; 
+    cursor: pointer;
+    perspective: 1500px; /* Más profundidad */
+    transform-style: preserve-3d;
+    margin-bottom: 20px;
         }
 
         .envelope:hover { transform: scale(1.03); transition: transform 0.3s ease; }
 
         .lid-top {
-            position: absolute;
-            top: 0; left: 0; width: 100%;
-            z-index: 5; 
-            transform-origin: top center; 
-            transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1);
-            backface-visibility: visible;
+   position: absolute;
+    top: 0; 
+    left: 0;
+    width: 100%;
+    z-index: 5; /* Aseguramos que esté por encima de todo */
+    transform-origin: top center; 
+    transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+    /* Importante para que no se vea el "reverso" de la imagen si no quieres */
+    backface-visibility: visible;
         }
 
         .envelope-body {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%; 
-            z-index: 2; border-radius: 5px; object-fit: fill;
+         position: absolute;
+    top: 0; 
+    left: 0;
+    width: 100%;
+    height: 100%; /* Corregido de 100 a 100% */
+    z-index: 2;
+    border-radius: 5px;
+    object-fit: fill;
         }
 
+  
         .envelope.open .lid-top { 
-            transform: rotateX(150deg); 
-            z-index: 1; 
-        }
+   /* Giramos un poco menos de 180 para que no se "pegue" al fondo y se pierda */
+    transform: rotateX(150deg); 
+    z-index: 1; /* Al final del movimiento se sitúa detrás para dejar ver el contenido */
+}
 
         .envelope.open .seal { opacity: 0; }
 
         .instruccion-sobre {
-            color: var(--texto-oscuro); 
+            color: var(--dorado-brillo); 
             font-family: 'Montserrat', sans-serif; letter-spacing: 3px; font-size: 0.9rem;
             animation: palpitar 2s infinite; font-weight: bold; text-transform: uppercase;
         }
@@ -110,11 +112,14 @@
         #particles-js { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
 
         header { 
-            position: relative; margin-top: 0; padding: 60px 20px 40px 20px;
-            background-image: linear-gradient(rgba(163, 210, 202, 0.2), rgba(163, 210, 202, 0.5)), url('0.png'); 
-            background-size: cover; background-position: center;
-            border-bottom: 4px solid var(--accent-white);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        position: relative;
+            margin-top: 0; 
+            padding: 60px 20px 40px 20px;
+            /* Un gradiente mucho más transparente para no ocultar la foto */
+            background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.4)), url('imagenes/0.png'); 
+            background-size: cover;
+            background-position: center;
+            border-bottom: 2px dashed rgba(212,175,55,0.4);
         }
 
         header h1, header p, header img { position: relative; z-index: 2; }
@@ -122,14 +127,14 @@
         header h1 {
             font-family: 'Great Vibes', cursive; font-size: 4.5rem;
             color: white; margin: 10px 0;
-            text-shadow: 0 2px 15px rgba(25, 20, 3, 0.8);
+            text-shadow: 0 2px 15px rgba(212, 175, 55, 0.8);
         }
 
         .content-card {
-            background: rgba(138, 189, 239, 0.452);
-            color: #1e332f; 
+            background: rgba(20, 0, 0, 0.5);
             border: 1px solid rgba(212, 175, 55, 0.4);
-            border-radius: 15px; padding: 30px; margin: 30px auto;
+            border-radius: 15px;
+            padding: 30px; margin: 30px auto;
             max-width: 550px; width: 90%;
             transform: translateY(40px); opacity: 0;
             transition: all 1s ease;
@@ -141,23 +146,25 @@
 
         .content-card h2 { 
             font-family: 'Montserrat', sans-serif; font-weight: 600; text-transform: uppercase;
-            color: #333333 !important; font-size: 1.3rem; margin-bottom: 20px; letter-spacing: 2px;
+            color: var(--dorado-brillo); font-size: 1.3rem; margin-bottom: 20px; letter-spacing: 2px;
         }
 
         .countdown-grid { display: flex; justify-content: center; gap: 15px; margin-top: 25px; }
         .count-item {
-            background: white; padding: 15px 10px; border-radius: 15px; min-width: 70px;
-            border-bottom: 4px solid var(--menta-principal);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            background: rgba(212, 175, 55, 0.15); padding: 15px; border-radius: 12px; min-width: 60px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
         }
-        .count-item div { font-size: 2.2rem; color: var(--menta-principal); font-weight: 600; }
+        .count-item div { font-size: 2.2rem; color: var(--dorado-brillo); font-weight: 600; }
         .count-item span { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--dorado-real); }
+
+        .titulo-familia { color: var(--dorado-brillo); margin-top: 20px; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; font-size: 0.9rem;}
+        .nombres-familia { margin-top: 5px; font-size: 1.1rem; color: #ddd; line-height: 1.6; }
 
         .gallery-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin-top: 20px; }
         .gallery-thumbnail {
             width: calc(33.333% - 10px); min-width: 90px; aspect-ratio: 1; 
-            object-fit: cover; border-radius: 10px; border: 4px solid white; 
-            cursor: pointer; transition: transform 0.3s ease; box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            object-fit: cover; border-radius: 10px; border: 2px solid rgba(212,175, 55,0.5); 
+            cursor: pointer; transition: transform 0.3s ease;
         }
         .gallery-thumbnail:hover { transform: scale(1.05); border-color: var(--dorado-real); }
 
@@ -172,105 +179,29 @@
             padding: 15px; color: white; font-size: 40px; background: rgba(0,0,0,0.5); border-radius: 50%; 
             user-select: none; transition: background 0.3s;
         }
-        .flecha:hover { background: rgba(212, 175, 55, 0.7); color: var(--menta-claro); }
+        .flecha:hover { background: rgba(212, 175, 55, 0.7); color: var(--rojo-oscuro); }
         .prev { left: 20px; } .next { right: 20px; }
         .close-modal { position: absolute; top: 20px; right: 30px; color: white; font-size: 40px; cursor: pointer; }
 
-        hr { border: 0; border-top: 1px double var(--menta-principal); margin: 25px 0; opacity: 0.5; }
-
-        /* =========================================
-           NUEVOS ESTILOS DE BOTONES
-           ========================================= */
-
-
-        /* Botón de Mapas Mejorado (Secundario) */
-        .btn-secondary {
-            display: inline-flex; /* Alinea perfectamente el texto y el icono */
-            align-items: center;
-            justify-content: center;
-            gap: 8px; /* Espacio entre el pin 📍 y el texto */
-            margin-top: 15px;
-            padding: 12px 25px;
-            font-size: 0.8rem;
-            color: #333333; /* Texto oscuro para contrastar y dar elegancia */
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.5));
-            border: 1px solid var(--dorado-real);
-            text-decoration: none;
-            border-radius: 30px;
-            letter-spacing: 2px;
-            font-weight: 700;
-            text-transform: uppercase;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-            backdrop-filter: blur(4px); /* Efecto cristal sutil */
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        .btn {
+            background: linear-gradient(45deg, var(--dorado-real), #ffe55c);
+            color: var(--rojo-oscuro); padding: 15px 30px; border-radius: 30px;
+            text-decoration: none; font-weight: bold; display: inline-block;
+            margin-top: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.4); font-size: 0.9rem; text-transform: uppercase;
         }
 
-        .btn-secondary:hover {
-            background: linear-gradient(135deg, var(--dorado-real), var(--dorado-brillo));
-            color: white;
-            border-color: transparent;
-            transform: translateY(-4px) scale(1.02);
-            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.4);
-        }
-
-        .btn-secondary:active {
-            transform: translateY(0); /* Efecto de "clic" al presionar */
-            box-shadow: 0 5px 10px rgba(212, 175, 55, 0.3);
-        }
-        /* Botón WhatsApp (Principal) */
-        .btn-whatsapp {
-            background: linear-gradient(45deg, #25c7d3, #128C7E);
-            color: white;
-            display: block;
-            margin: 0 auto;
-            width: fit-content;
-            padding: 15px 35px;
-            border-radius: 30px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 0.95rem;
-            letter-spacing: 1px;
-            box-shadow: 0 8px 20px rgba(83, 206, 218, 0.3);
-            transition: all 0.3s ease;
-            animation: pulse-whatsapp 2s infinite;
-        }
-        .btn-whatsapp:hover {
-            transform: translateY(-3px) scale(1.02);
-            box-shadow: 0 12px 25px rgba(244, 233, 34, 0.5);
-            background: linear-gradient(45deg, #2ce26f, #15a392);
-        }
-        @keyframes pulse-whatsapp {
-            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
-            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
-        }
-
-        /* Botón de Audio Flotante */
         .audio-control {
             position: fixed; bottom: 30px; right: 30px; z-index: 11000;
-            background: rgba(255, 255, 255, 0.2); 
-            backdrop-filter: blur(10px); /* Efecto cristal */
-            border: 2px solid var(--dorado-real); 
-            border-radius: 50%;
-            width: 60px; height: 60px; 
-            cursor: pointer; font-size: 24px; color: gold;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-            transition: all 0.3s ease;
-            display: flex; justify-content: center; align-items: center;
-        }
-        .audio-control:hover {
-            transform: scale(1.1);
-            background: rgba(255, 255, 255, 0.4);
-            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.5);
+            background: rgba(20,0,0,0.6); border: 2px solid var(--dorado-real); border-radius: 50%;
+            width: 55px; height: 55px; cursor: pointer; font-size: 22px; color: gold;
         }
     </style>
 </head>
 <body>
 
-  <audio id="musica" loop preload="auto">
-    <source src="audio.mp3" type="audio/mpeg">
-    Tu navegador no soporta el elemento de audio.
-</audio>
+    <audio id="musica" loop>
+        <source src="imagenes/audio.m4a" type="audio/mpeg">
+    </audio>
 
     <button id="btnMusica" class="audio-control">🔊</button>
     
@@ -278,8 +209,9 @@
 
     <div id="envelope-scene">
         <div class="envelope" onclick="abrirInvitacion()">
-            <img src="sobre1.png" alt="Solapa" class="lid-top">
-            <img src="sobre.png" alt="Cuerpo" class="envelope-body">
+            <img src="imagenes/sobre1.png" alt="Solapa" class="lid-top">
+            <img src="imagenes/sobre.png" alt="Cuerpo" class="envelope-body">
+         
         </div>
         <p class="instruccion-sobre">TOCA EL SOBRE PARA ABRIR</p>
     </div>
@@ -288,28 +220,28 @@
         <header>
             <p style="font-size: 1rem; letter-spacing: 5px; color: var(--dorado-brillo); text-transform: uppercase;">Bienvenidos a</p>
             <h1>Mis XV Años</h1>
-            <p style="font-size: 1.5rem; font-family: 'Cinzel Decorative', serif; color: var(--dorado-brillo); margin-top: -10px;">Montserrat Delgado</p>
-            <img src="1.png" alt="Foto principal" style="width: 100%; max-width: 300px; border-radius: 50%; border: 5px solid var(--dorado-real); margin-top: 25px; box-shadow: 0 10px 25px rgba(0,0,0,0.7);">
+            <p style="font-size: 1.5rem; font-family: 'Cinzel Decorative', serif; color: var(--dorado-brillo); margin-top: -10px;">Dulce María</p>
+            <img src="imagenes/1.png" alt="Foto principal" style="width: 100%; max-width: 300px; border-radius: 50%; border: 5px solid var(--dorado-real); margin-top: 25px; box-shadow: 0 10px 25px rgba(0,0,0,0.7);">
         </header>
 
         <section class="content-card reveal">
-            <h2 style="font-family: 'Montserrat', sans-serif; font-size: 1.8rem; font-weight: bold; color: var(--dorado-brillo); margin-top: 10px;">Mi Historia</h2>
-            <p style="font-style: italic; color: #000000; line-height: 1.7;">"Con todo mi corazón, quiero que me acompañes en esta celebración tan especial. ¡Mis 15 años será una fiesta que no olvidarás!"</p>
-            <img src="2.png" alt="Montserrat Delgado" style="width: 100%; max-width: 280px; border-radius: 15px; border: 3px solid var(--dorado-real); margin-top: 20px;">
+            <h2>Mi Historia</h2>
+            <p style="font-style: italic; color: #eee; line-height: 1.7;">"Hay momentos en la vida que son irrepetibles, pero compartirlos con las personas que más quieres los vuelve inolvidables"</p>
+           
         </section>
 
         <section class="content-card reveal">
-            <h2 style="font-family: 'Montserrat', sans-serif; font-size: 1.8rem; font-weight: bold; color: var(--dorado-brillo); margin-top: 10px;">Doy gracias a Dios por celebrar mi alegría junto a ustedes.</h2>
-            <div style="font-style: italic; color: #000000; line-height: 1.7;">Padres</div>
-            <div style="font-style: italic; color: #000000; line-height: 1.7; font-weight: bold;">Ramses Delgado Díaz <br> Lucía Guadalupe Martinez</div>
+            <h2 style="font-size: 1.4rem; line-height: 1.4; text-transform: none;">Doy gracias a Dios por celebrar mi alegría junto a ustedes.</h2>
+            <div class="titulo-familia">Padres</div>
+            <div class="nombres-familia">Ana Lilia Garibay mercado <br> Francisco Javier Gutiérrez Hernández</div>
             <hr style="border: none; border-top: 1px dashed rgba(212, 175, 55, 0.3); margin: 20px 0;">
-            <div style="font-style: italic; color: #000000; line-height: 1.7;">Padrinos</div>
-            <div style="font-style: italic; color: #000000; line-height: 1.7; font-weight: bold;">Luis Fernando Guevara Hernández  <br> Jessika del  Carmen Aguilar Navarro</div>
+            <div class="titulo-familia">Padrinos</div>
+            <div class="nombres-familia">Yaretzi Adriana Gutiérrez Arce <br> Cristian Bartolomé Gutiérrez Hernández</div>
         </section>
 
         <section class="content-card reveal">
-           <h2 style="font-family: 'Montserrat', sans-serif; font-size: 1.8rem; font-weight: bold; color: var(--dorado-brillo); margin-top: 10px;">Fecha:</h2>
-            <h2 style=" font-family: 'Montserrat', sans-serif; font-size: 1.8rem; font-weight: bold; color: var(--dorado-brillo); margin-top: 10px;">20 de Junio</h2>
+            <h2>Fecha del evento:</h2>
+            <h3 style="font-family: 'Montserrat', sans-serif; font-size: 1.8rem; font-weight: bold; color: var(--dorado-brillo); margin-top: 10px;">19 de diciembre</h3>
             <div class="countdown-grid">
                 <div class="count-item"><div id="d">00</div><span>Días</span></div>
                 <div class="count-item"><div id="h">00</div><span>Hrs</span></div>
@@ -318,79 +250,38 @@
             </div>
         </section>
 
-<section class="content-card reveal">
-    <h2 style="font-family: 'Montserrat', sans-serif; font-size: 1.8rem; font-weight: bold; color: var(--dorado-brillo); text-align: center; margin-bottom: 25px; letter-spacing: 2px; text-transform: uppercase;">Itinerario</h2>
-    
-    <div style="text-align: center; font-family: 'Montserrat', sans-serif; color: #333;">
-        
-        <div style="margin-bottom: 25px;">
-            <span style="font-size: 1.5rem;">⛪</span>
-            <p style="margin: 5px 0 0 0; font-weight: bold; color: #000; font-style: italic;">Ceremonia</p>
-            <p style="margin: 0; font-size: 1rem;">19:00 hrs</p>
-            <p style="margin: 0; font-size: 0.9rem; color: #666; font-style: italic;">Santuario de Nuestra Señora de Guadalupe</p>
-            <a href="https://maps.app.goo.gl/jKEh1f8ys9o1F8bG8" target="_blank" class="btn-secondary">📍 VER UBICACIÓN</a>
-        </div>
-
-        <hr style="border: none; border-top: 1px solid rgba(212, 175, 55, 0.15); width: 50%; margin: 20px auto;">
-
-        <div style="margin-bottom: 25px;">
-            <span style="font-size: 1.5rem;">💃</span>
-            <p style="margin: 5px 0 0 0; font-weight: bold; color: #000; font-style: italic;">Recepción</p>
-            <p style="margin: 0; font-size: 1rem;">20:30 hrs</p>
-            <p style="margin: 0; font-size: 0.9rem; color: #666; font-style: italic;">Salón de Eventos Sophía</p>
-            <a href="https://maps.app.goo.gl/PeW8nhW4haHrvKwi6" target="_blank" class="btn-secondary">📍 VER UBICACIÓN</a>
-        </div>
-
-        <hr style="border: none; border-top: 1px solid rgba(212, 175, 55, 0.15); width: 50%; margin: 20px auto;">
-
-        <div style="display: flex; justify-content: space-around; align-items: flex-start; margin-top: 20px;">
-            <div style="flex: 1;">
-                <span style="font-size: 1.3rem;">🍽️</span>
-                <p style="margin: 5px 0 0 0; font-weight: bold; color: #000; font-style: italic;">Cena</p>
-                <p style="margin: 0; font-size: 0.9rem;">21:30 hrs</p>
-            </div>
-            <div style="width: 1px; height: 40px; background: rgba(212, 175, 55, 0.2); align-self: center;"></div>
-            <div style="flex: 1;">
-                <span style="font-size: 1.3rem;">✨</span>
-                <p style="margin: 5px 0 0 0; font-weight: bold; color: #000; font-style: italic;">Vals</p>
-                <p style="margin: 0; font-size: 0.9rem;">22:15 hrs</p>
-            </div>
-        </div>
-
-    </div>
-</section>
-
         <section class="content-card reveal">
-            <h2 style="font-family: 'Montserrat', sans-serif; font-size: 1.8rem; font-weight: bold; color: var(--dorado-brillo); margin-top: 10px;">Sesión en Siglo XIV</h2>
-            <div class="gallery-container">
-                <img src="0.png" class="gallery-thumbnail" onclick="openModal(0)">
-                <img src="1.png" class="gallery-thumbnail" onclick="openModal(1)">
-                <img src="2.png" class="gallery-thumbnail" onclick="openModal(2)">
+            <h2>Itinerario</h2>
+            <div style="text-align: center; padding: 0 15px; font-size: 1.1rem; line-height: 1.8;">
+                <p>⛪ <b style="color:var(--dorado-brillo)">Ceremonia:</b> 18:00 hrs<br><span style="color:#ddd; padding-left: 28px;">Parroquia Santo Niño de Atocha</span></p>
+                <a href="https://maps.app.goo.gl/DwhRhooeFbbq6Z1Y6" target="_blank" class="btn" style="padding: 10px 20px; font-size: 0.8rem; margin: -5px 0 0 28px;">📍 VER MAPA</a>
+                <hr style="border: none; border-top: 1px dashed rgba(212, 175, 55, 0.2); margin: 30px 0;">
+                <p>💃 <b style="color:var(--dorado-brillo)">Recepción:</b> 21:00 hrs<br><span style="color:#ddd; padding-left: 28px;">Salón Imperia Eventos</span></p>
+                <a href="https://maps.app.goo.gl/GnwcgtRSpi8R8Cid9" target="_blank" class="btn" style="padding: 10px 20px; font-size: 0.8rem; margin: -5px 0 0 28px;">📍 VER MAPA</a>
             </div>
         </section>
 
-
-   <section class="content-card reveal" style="text-align: center; padding: 20px 15px;">
-    <h2 style="font-family: 'Montserrat', sans-serif; font-size: 1.8rem; font-weight: bold; color: var(--dorado-brillo, #d4af37); margin-bottom: 10px; letter-spacing: 2px; text-transform: uppercase;">
-        Detalle importante
-    </h2>
-     <img src="lluvia.png" alt="Código de vestimenta" style="width: 100%; max-width: 400px;">
-    <br></br>
-    <h2 style="font-family: 'Montserrat', sans-serif; font-size: 1.2rem; font-weight: bold; color: var(--dorado-brillo, #d4af37); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1.5px;">
-        Lluvia de Sobres
-    </h2>
-  
-</section>
-
-
-
         <section class="content-card reveal">
-           <h2 style="font-family: 'Montserrat', sans-serif; font-size: 1.8rem; font-weight: bold; color: var(--dorado-brillo); text-align: center; margin-bottom: 25px; letter-spacing: 2px; text-transform: uppercase;">Codigo de Vestimenta</h2>
-           <img src="vestimenta.png" alt="Código de vestimenta" style="width: 100%; max-width: 400px;">
-   
-        <hr style="border: none; border-top: 1px dashed rgba(212, 175, 55, 0.3); margin: 25px 0;">
-    <a href="https://wa.link/v9xma9" target="_blank" class="btn-whatsapp">✅ CONFIRMAR ASISTENCIA</a>
-</section>
+            <h2>Sesión en Jardín Japonés</h2>
+            <div class="gallery-container">
+                <img src="imagenes/2.png" class="gallery-thumbnail" onclick="openModal(0)">
+                <img src="imagenes/3.png" class="gallery-thumbnail" onclick="openModal(1)">
+                <img src="imagenes/4.png" class="gallery-thumbnail" onclick="openModal(2)">
+                <img src="imagenes/5.png" class="gallery-thumbnail" onclick="openModal(3)">
+                <img src="imagenes/6.png" class="gallery-thumbnail" onclick="openModal(4)">
+            </div>
+        </section>
+
+        <section class="content-card reveal" style="margin-bottom: 50px;">
+            <h2>Detalles Importantes</h2>
+            <div style="line-height: 1.8; margin-top: 10px; font-size: 1.1rem; text-align: center; padding: 0 10px;">
+                
+               <img src="imagenes/vestimenta.png" style="max-width: 100%; height: auto; display: block; margin: 15px auto; border-radius: 10px;">
+               <p>Les agradeceré mucho que confirmen su asistencia dando click en el botón de abajo.</p>
+
+            <hr style="border: none; border-top: 1px dashed rgba(212, 175, 55, 0.2); margin: 25px 0;">
+            <a href="https://wa.link/8comw9" target="_blank" class="btn" style="background:linear-gradient(45deg, #128C7E, #25D366); color: white; display:block; margin: 10px auto; width: fit-content;">✅ CONFIRMAR ASISTENCIA</a>
+        </section>
     </div>
 
     <div id="gallery-modal" class="modal">
@@ -403,129 +294,125 @@
     <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
     <script>
         // 1. PARTÍCULAS
-       // 1. PARTÍCULAS
-particlesJS("particles-js", {
-    "particles": {
-        "number": { "value": 60 },
-        "color": { "value": "#f9e29c" },
-        "shape": { "type": "circle" },
-        "opacity": { "value": 0.8, "random": true },
-        "size": { "value": 3, "random": true },
-        "move": { "enable": true, "speed": 1.2, "direction": "bottom", "out_mode": "out" }
-    }
-});
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 60 },
+                "color": { "value": "#f9e29c" },
+                "shape": { "type": "circle" },
+                "opacity": { "value": 0.8, "random": true },
+                "size": { "value": 3, "random": true },
+                "move": { "enable": true, "speed": 1.2, "direction": "bottom", "out_mode": "out" }
+            }
+        });
 
-// 2. LLUVIA DE CONFETI MULTICOLOR
-function lanzarConfetiColores() {
-    var duration = 5 * 1000; 
-    var end = Date.now() + duration;
-    (function frame() {
-        confetti({ particleCount: 15, angle: 60, spread: 55, origin: { x: 0 } });
-        confetti({ particleCount: 15, angle: 120, spread: 55, origin: { x: 1 } });
-        if (Date.now() < end) requestAnimationFrame(frame);
-    }());
-}
+        // 2. LLUVIA DE CONFETI MULTICOLOR
+        function lanzarConfetiColores() {
+            var duration = 5 * 1000; 
+            var end = Date.now() + duration;
+            (function frame() {
+                confetti({ particleCount: 15, angle: 60, spread: 55, origin: { x: 0 } });
+                confetti({ particleCount: 15, angle: 120, spread: 55, origin: { x: 1 } });
+                if (Date.now() < end) requestAnimationFrame(frame);
+            }());
+        }
 
-// 3. NUEVA FUNCIÓN DE TRANSICIÓN
-function iniciarTransicion() {
+        // 3. ABRIR INVITACIÓN
+        function abrirInvitacion() {
     const scene = document.getElementById('envelope-scene');
-    const mainContent = document.getElementById('main-content');
+    const music = document.getElementById('musica');
+    const btnMusica = document.getElementById('btnMusica');
 
+// --- EFECTO FADE-IN (EMPEZAR DESPACIO) ---
+    music.volume = 0; // Empezamos en silencio
+    music.play().then(() => {
+        btnMusica.innerHTML = "🔊";
+        
+        // Subir el volumen poco a poco
+        let fadeAudio = setInterval(() => {
+            // Si el volumen es menor a 1 (máximo), sumamos un poco
+            if (music.volume < 0.9) {
+                music.volume += 0.1; // Sube de 10% en 10%
+            } else {
+                music.volume = 1;
+                clearInterval(fadeAudio); // Detenemos el ciclo cuando llega al máximo
+            }
+        }, 200); // Se ejecuta cada 200ms (el fade dura unos 2 segundos)
+        
+    }).catch(e => {
+        console.log("Error al reproducir audio:", e);
+    });
+
+    // 2. Iniciar animación del sobre
+    document.querySelector('.envelope').classList.add('open');
+    
+    // 3. Transición a la invitación
     setTimeout(() => {
         scene.style.transform = 'scale(2.5)';
         scene.style.opacity = '0';
         
         setTimeout(() => {
             scene.style.display = 'none';
-            mainContent.style.display = 'block';
+            document.getElementById('main-content').style.display = 'block';
             lanzarConfetiColores(); 
             
             setTimeout(() => {
-                mainContent.style.opacity = '1';
+                document.getElementById('main-content').style.opacity = '1';
                 revelarAlScroll();
             }, 100);
-            
         }, 1000);
-    }, 1500); 
+    }, 1500); // Tiempo para apreciar la solapa abriéndose
 }
+        // 4. GALERÍA - Actualizamos el array para que coincida con tus imágenes
+        let imagenes = [
+            "imagenes/2.png", "imagenes/3.png", "imagenes/4.png", 
+            "imagenes/5.png", "imagenes/6.png"
 
-// 4. ABRIR INVITACIÓN (Corregida y limpia)
-function abrirInvitacion() {
-    const music = document.getElementById('musica');
-    const btnMusica = document.getElementById('btnMusica');
+            ];
+        let idActual = 0;
 
-    // Lógica del Audio para iOS y navegadores estrictos
-    music.load(); 
-    music.volume = 0; 
-    
-    let playPromise = music.play();
-    if (playPromise !== undefined) {
-        playPromise.then(_ => {
-            btnMusica.innerHTML = "🔊";
-            let fadeAudio = setInterval(() => {
-                if (music.volume < 0.9) music.volume += 0.1; 
-                else { music.volume = 1; clearInterval(fadeAudio); }
-            }, 200); 
-        }).catch(error => {
-            console.log("El navegador requiere más interacción.");
-            btnMusica.innerHTML = "🔇"; 
+        function openModal(index) {
+            idActual = index;
+            document.getElementById('modal-image').src = imagenes[idActual];
+            document.getElementById('gallery-modal').style.display = 'flex';
+        }
+        
+        function closeModal() { document.getElementById('gallery-modal').style.display = 'none'; }
+        
+        function cambiarImagen(dir) {
+            idActual = (idActual + dir + imagenes.length) % imagenes.length;
+            document.getElementById('modal-image').src = imagenes[idActual];
+        }
+        
+        document.getElementById('gallery-modal').addEventListener('click', function(e) {
+            if(e.target === this) closeModal();
         });
-    }
 
-    // Iniciar animación del sobre
-    document.querySelector('.envelope').classList.add('open');
-    
-    // Llamamos a la transición
-    iniciarTransicion(); 
-}
+        // 5. EFECTO REVEAL
+        function revelarAlScroll() {
+            document.querySelectorAll(".reveal").forEach(el => {
+                if (el.getBoundingClientRect().top < window.innerHeight - 50) el.classList.add("active");
+            });
+        }
+        window.addEventListener("scroll", revelarAlScroll);
 
-// 5. GALERÍA 
-let imagenes = ["0.png", "1.png", "2.png"];
-let idActual = 0;
-
-function openModal(index) {
-    idActual = index;
-    document.getElementById('modal-image').src = imagenes[idActual];
-    document.getElementById('gallery-modal').style.display = 'flex';
-}
-
-function closeModal() { document.getElementById('gallery-modal').style.display = 'none'; }
-
-function cambiarImagen(dir) {
-    idActual = (idActual + dir + imagenes.length) % imagenes.length;
-    document.getElementById('modal-image').src = imagenes[idActual];
-}
-
-document.getElementById('gallery-modal').addEventListener('click', function(e) {
-    if(e.target === this) closeModal();
-});
-
-// 6. EFECTO REVEAL
-function revelarAlScroll() {
-    document.querySelectorAll(".reveal").forEach(el => {
-        if (el.getBoundingClientRect().top < window.innerHeight - 50) el.classList.add("active");
-    });
-}
-window.addEventListener("scroll", revelarAlScroll);
-
-// 7. CUENTA REGRESIVA
-const targetDate = new Date("Jun 20, 2026 17:00:00").getTime();
-setInterval(() => {
-    const diff = targetDate - new Date().getTime();
-    if(diff > 0) {
-        document.getElementById('d').innerText = Math.floor(diff / (1000 * 60 * 60 * 24)).toString().padStart(2, '0');
-        document.getElementById('h').innerText = Math.floor((diff / (1000 * 60 * 60)) % 24).toString().padStart(2, '0');
-        document.getElementById('m').innerText = Math.floor((diff / 1000 / 60) % 60).toString().padStart(2, '0');
-        document.getElementById('s').innerText = Math.floor((diff / 1000) % 60).toString().padStart(2, '0');
-    }
-}, 1000);
-
-// 8. CONTROL MANUAL DE MÚSICA
+        // 6. CUENTA REGRESIVA
+        const targetDate = new Date("Dec 19, 2026 21:00:00").getTime();
+        setInterval(() => {
+            const diff = targetDate - new Date().getTime();
+            if(diff > 0) {
+                document.getElementById('d').innerText = Math.floor(diff / (1000 * 60 * 60 * 24)).toString().padStart(2, '0');
+                document.getElementById('h').innerText = Math.floor((diff / (1000 * 60 * 60)) % 24).toString().padStart(2, '0');
+                document.getElementById('m').innerText = Math.floor((diff / 1000 / 60) % 60).toString().padStart(2, '0');
+                document.getElementById('s').innerText = Math.floor((diff / 1000) % 60).toString().padStart(2, '0');
+            }
+        }, 1000);
+        
+        // 7. MÚSICA
 const musica = document.getElementById("musica");
 const btnMusica = document.getElementById("btnMusica");
 
 btnMusica.addEventListener('click', function(e) {
-    e.stopPropagation(); 
+    e.stopPropagation(); // Evita que el click se pase al sobre
     if (musica.paused) { 
         musica.volume = 1; 
         musica.play();
